@@ -4,6 +4,11 @@ Each plugin is versioned on its own with [semantic versioning](https://semver.or
 
 ## code-skills
 
+### 2.2.0
+- Added the `mac-security-guard` agent.
+- `write-readme`: fixed the template's nested code fences and list formatting.
+- `git-repository-setup`: CI templates now use current major versions of the GitHub actions.
+
 ### 2.1.0
 - Added `python-like-mimi`, `react-like-mimi` and `react-native-like-mimi` coding style skills.
 - Updated `backup-project`.
@@ -21,6 +26,9 @@ Each plugin is versioned on its own with [semantic versioning](https://semver.or
 - `mimi-pr-review`, with Anthropic's `code-review` plugin as a dependency.
 
 ## craft-skills
+
+### 2.0.2
+- Reformatted the plugin manifest.
 
 ### 2.0.1
 - Reformatted the plugin manifest.
@@ -54,6 +62,8 @@ Each plugin is versioned on its own with [semantic versioning](https://semver.or
 
 ## mimi-core
 
+Removed from the marketplace on 2026-11-23, along with `audit-mimis-imac`, `check-beehive` and `mimi-world`. The last release was 2.0.0.
+
 ### 2.0.0
 - **Breaking:** moved `write-readme` and `mimi-cyber` (with its commands) to `code-skills`.
 - Added `audit-mimis-imac`.
@@ -64,6 +74,12 @@ Each plugin is versioned on its own with [semantic versioning](https://semver.or
 - `check-beehive`, `mimi-world` and `write-readme`.
 
 ## soft-skills
+
+### 3.0.0
+- **Breaking:** renamed `mimi-edit` to `assistive-editor` and `mimi-notes-summary` to `summarise-chat`.
+- **Breaking:** removed `mimi-rephrase`; its guidance is now a reference inside `assistive-editor`.
+- Added `general-editor`.
+- Updated `mimi-tutor`.
 
 ### 2.0.0
 - **Breaking:** replaced `mimi-define-word`, `mimi-english-tutor`, `mimi-paraphrase` and `mimi-paraphrase-advance` with `mimi-edit`, `mimi-rephrase` and `mimi-tutor`.

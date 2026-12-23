@@ -18,8 +18,7 @@ Version badges read each plugin's `plugin.json` on `main`, so they update on eve
 | Plugin | Version | Skills | Install |
 |---|---|---|---|
 | [Life Skills](https://github.com/whoamimi/plugin-mimi/tree/main/plugins/life-skills) | ![life-skills version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fwhoamimi%2Fplugin-mimi%2Fmain%2Fplugins%2Flife-skills%2F.claude-plugin%2Fplugin.json&query=%24.version&label=version&color=blue) | `check-gmail`, `make-decisions`, `review-reflections` | `claude plugin install life-skills@plugin-mimi` |
-| [Soft Skills](https://github.com/whoamimi/plugin-mimi/tree/main/plugins/soft-skills) | ![soft-skills version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fwhoamimi%2Fplugin-mimi%2Fmain%2Fplugins%2Fsoft-skills%2F.claude-plugin%2Fplugin.json&query=%24.version&label=version&color=blue) | `mimi-edit`, `mimi-notes-summary`, `mimi-rephrase`, `mimi-tutor` | `claude plugin install soft-skills@plugin-mimi` |
-| [Mimi Core](https://github.com/whoamimi/plugin-mimi/tree/main/plugins/mimi-core) | ![mimi-core version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fwhoamimi%2Fplugin-mimi%2Fmain%2Fplugins%2Fmimi-core%2F.claude-plugin%2Fplugin.json&query=%24.version&label=version&color=blue) | `audit-mimis-imac`, `check-beehive`, `mimi-world` | `claude plugin install mimi-core@plugin-mimi` |
+| [Soft Skills](https://github.com/whoamimi/plugin-mimi/tree/main/plugins/soft-skills) | ![soft-skills version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fwhoamimi%2Fplugin-mimi%2Fmain%2Fplugins%2Fsoft-skills%2F.claude-plugin%2Fplugin.json&query=%24.version&label=version&color=blue) | `assistive-editor`, `general-editor`, `mimi-tutor`, `summarise-chat` | `claude plugin install soft-skills@plugin-mimi` |
 | [Craft Skills](https://github.com/whoamimi/plugin-mimi/tree/main/plugins/craft-skills) | ![craft-skills version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fwhoamimi%2Fplugin-mimi%2Fmain%2Fplugins%2Fcraft-skills%2F.claude-plugin%2Fplugin.json&query=%24.version&label=version&color=blue) | `create-brand-assets`, `get-astro-today`, `mimi-sprite-studio`, `run-tarot-reading` | `claude plugin install craft-skills@plugin-mimi` |
 | [Code Skills](https://github.com/whoamimi/plugin-mimi/tree/main/plugins/code-skills) | ![code-skills version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fwhoamimi%2Fplugin-mimi%2Fmain%2Fplugins%2Fcode-skills%2F.claude-plugin%2Fplugin.json&query=%24.version&label=version&color=blue) | `backup-project`, `depth-breakdown`, `get-started`, `git-repository-setup`, `mimi-cyber`, `python-like-mimi`, `react-like-mimi`, `react-native-like-mimi`, `write-readme` | `claude plugin install code-skills@plugin-mimi` |
 <!-- plugins:end -->
@@ -42,7 +41,7 @@ claude plugin marketplace update plugin-mimi
 claude plugin update <plugin-name>@plugin-mimi
 ```
 
-Every released version is tagged `<plugin>--v<version>` (for example `soft-skills--v2.0.0`), the convention Claude Code uses to resolve plugin dependency version ranges. After a merge, the workflow tags new versions; to tag by hand, run `scripts/tag-releases.sh --push` on `main` (safe to repeat: it publishes any tags not yet on GitHub and never moves an existing one).
+Every released version is tagged `<plugin>--v<version>` (for example `soft-skills--v2.0.0`), the convention Claude Code uses to resolve plugin dependency version ranges. After every merge or push to `main`, the `Tag releases` workflow tags new versions; to tag by hand, run `scripts/tag-releases.sh --push` on `main` (safe to repeat: it publishes any tags not yet on GitHub and never moves an existing one).
 
 ## Checks and hooks
 
@@ -77,15 +76,13 @@ Bypass a hook once with `--no-verify` only for a false positive.
 ├── assets
 ├── plugins
 │   ├── code-skills
+│   │   ├── agents
 │   │   ├── assets
 │   │   └── skills
 │   ├── craft-skills
 │   │   ├── assets
 │   │   └── skills
 │   ├── life-skills
-│   │   ├── assets
-│   │   └── skills
-│   ├── mimi-core
 │   │   ├── assets
 │   │   └── skills
 │   └── soft-skills

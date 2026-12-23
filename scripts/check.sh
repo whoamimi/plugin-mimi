@@ -66,6 +66,19 @@ if has tree "README directory tree"; then
   run "README directory tree" scripts/update-readme-tree.sh --check
 fi
 
+# Git silently ignores hooks whose names have an extension or that are not executable.
+check_hooks() {
+  local hook bad=0
+  for hook in .githooks/*; do
+    case "${hook##*/}" in
+      *.*) echo "$hook: Git ignores hooks with a file extension; rename it"; bad=1 ;;
+    esac
+    [ -x "$hook" ] || { echo "$hook: not executable; run chmod +x"; bad=1; }
+  done
+  return "$bad"
+}
+run "git hook names" check_hooks
+
 if [ "$full" = true ]; then
   if has claude "strict plugin validation"; then
     validate_all() {

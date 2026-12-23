@@ -16,19 +16,20 @@ jobs:
   check:
     if: ${{ !github.event.pull_request.draft }}
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0  # full history: the version check diffs against the base branch
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
 
       - name: Install Claude Code CLI
         run: npm install -g @anthropic-ai/claude-code@2.1.301
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
@@ -44,9 +45,12 @@ jobs:
 
   merge:
     needs: check
-    # Only auto-merge branches from this repository, not forks.
-    if: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+    # Only auto-merge branches from this repository, not forks or Dependabot updates.
+    if: >-
+      ${{ github.event.pull_request.head.repo.full_name == github.repository
+      && github.event.pull_request.user.login != 'dependabot[bot]' }}
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     permissions:
       contents: write
       pull-requests: write
@@ -54,49 +58,13 @@ jobs:
       - name: Merge into main
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh pr merge "${{ github.event.pull_request.number }}" --repo "${{ github.repository }}" --merge
-
-  update-readme:
-    needs: merge
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: main
-
-      - name: Install tree CLI
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq tree
-
-      - name: Regenerate README directory tree
-        run: scripts/update-readme-tree.sh
-
-      - name: Commit and push if changed
-        run: |
-          if git diff --quiet README.md; then
-            echo "README tree already up to date"
-            exit 0
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -am "Update README directory tree"
-          git pull --rebase origin main
-          git push origin HEAD:main
+        # --match-head-commit: refuse to merge if a newer, unchecked commit was pushed.
+        run: >-
+          gh pr merge "${{ github.event.pull_request.number }}" --repo "${{ github.repository }}"
+          --merge --match-head-commit "${{ github.event.pull_request.head.sha }}"
 
   tag-releases:
-    needs: update-readme
-    runs-on: ubuntu-latest
+    needs: merge
     permissions:
       contents: write
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: main
-          fetch-depth: 0
-
-      - name: Tag new plugin versions
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          scripts/tag-releases.sh --push
+    uses: ./.github/workflows/tag-releases.yml

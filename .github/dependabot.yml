@@ -1,0 +1,10 @@
+# Dependabot pull requests are checked but never auto-merged (see pr-check-and-merge.yml).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
