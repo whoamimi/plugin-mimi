@@ -4,7 +4,7 @@
 
 ## Supported Versions
 
-Only the latest commit on `main` is supported. Plugins are not released separately, so update to the latest `main` before reporting an issue.
+Only the latest commit on `main` is supported. Plugin versions are tagged, but fixes are not backported to older tags, so update to the latest version before reporting an issue.
 
 | Version | Supported |
 | ------- | --------- |
@@ -27,7 +27,7 @@ Public issues are fine for non-security bugs and suggestions.
 
 - Skills that could make Claude take harmful or unexpected actions, such as running destructive commands, leaking data, or ignoring the user's confirmation.
 - Bundled scripts (for example `craft-skills/skills/mimi-sprite-studio/scripts/`) that could run untrusted code or write outside their output folder.
-- The GitHub Actions workflow in `.github/workflows/`, including the automatic merge and the push to `main`.
+- The GitHub Actions workflow in `.github/workflows/`, including the automatic merge and release tagging.
 - Personal data or credentials accidentally committed to the repository.
 
 **Out of scope**
@@ -46,7 +46,7 @@ These rules apply to every change, including the owner's own.
 The repository is public, so everything in it is public, including Git history.
 
 - No API keys, tokens, passwords, cookies, or `.env` files.
-- No IP addresses, hostnames, Wi-Fi names, device serial numbers or remote-access links. Skills such as `mimi-core:check-beehive` and `mimi-core:mimi-world` describe the home network and personal projects in general terms only; real values belong in local, uncommitted config.
+- No IP addresses, hostnames, Wi-Fi names, device serial numbers or remote-access links. Skills describe the home network and personal projects in general terms only; real values belong in local, uncommitted config.
 - No email addresses, phone numbers, or real names of other people. `life-skills:check-gmail` must never include message contents or addresses in examples.
 
 If a secret is committed, treat it as exposed: revoke or rotate it first, then remove it from history. Deleting it in a new commit is not enough.
@@ -66,7 +66,7 @@ If a secret is committed, treat it as exposed: revoke or rotate it first, then r
 
 Pull requests to `main` are merged without review once the `check` job passes (strict plugin validation, `scripts/lint-plugins.py`, `ruff`, `shellcheck` and the README tree check). To keep this safe:
 
-- Only branches in this repository are auto-merged; pull requests from forks are checked but never merged automatically.
+- Only branches in this repository are auto-merged; pull requests from forks and Dependabot are checked but never merged automatically.
 - Only the owner has write access. Adding a collaborator means anyone with that access can merge to `main`, so review this workflow first.
 - The workflow uses the built-in `GITHUB_TOKEN` with the minimum permissions each job needs, and stores no other secrets.
 - Recommended GitHub settings: enable **Private vulnerability reporting**, **Secret scanning** and **Push protection** under *Settings → Code security*.

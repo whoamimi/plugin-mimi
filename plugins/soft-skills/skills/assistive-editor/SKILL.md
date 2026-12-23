@@ -57,4 +57,4 @@ _(Only when requested.)_
 
 [One or two concise grammar, vocabulary or usage lessons from this edit.]
 
-For tone or audience alternatives, use `/mimi-rephrase`. For a deeper look at a word or rule, use `/mimi-tutor`.
+For tone or audience alternatives, see [guide-paraphrase-suggestions.md](guide-paraphrase-suggestions.md). For a deeper look at a word or rule, use `/mimi-tutor`.
