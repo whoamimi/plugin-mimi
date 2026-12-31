@@ -4,6 +4,9 @@ Each plugin is versioned on its own with [semantic versioning](https://semver.or
 
 ## code-skills
 
+### 2.3.0
+- Added `design-mimis-blog`, `tom-timeline-lookup` and `tom-progression-graph-lookup`.
+
 ### 2.2.0
 - Added the `mac-security-guard` agent.
 - `write-readme`: fixed the template's nested code fences and list formatting.
@@ -26,6 +29,9 @@ Each plugin is versioned on its own with [semantic versioning](https://semver.or
 - `mimi-pr-review`, with Anthropic's `code-review` plugin as a dependency.
 
 ## craft-skills
+
+### 2.1.0
+- Added `microservice-design-system` and `agent-social-preview`.
 
 ### 2.0.2
 - Reformatted the plugin manifest.
@@ -74,6 +80,9 @@ Removed from the marketplace on 2026-11-23, along with `audit-mimis-imac`, `chec
 - `check-beehive`, `mimi-world` and `write-readme`.
 
 ## soft-skills
+
+### 3.1.0
+- Added `resume-bullet-rewriter`.
 
 ### 3.0.0
 - **Breaking:** renamed `mimi-edit` to `assistive-editor` and `mimi-notes-summary` to `summarise-chat`.
